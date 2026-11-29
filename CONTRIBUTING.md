@@ -13,6 +13,21 @@ cargo test
 
 Requirements: Rust 1.75+. SQLite is bundled (no system dependency needed).
 
+### With Nix
+
+If you have [Nix](https://nixos.org) with flakes enabled, everything is pinned
+by `flake.lock` — no global Rust toolchain needed:
+
+```bash
+nix develop          # dev shell: rustc, cargo, clippy, rustfmt, sqlite
+nix build            # release build, lands in ./result/bin/engram
+nix run . -- search "query"
+nix flake check      # build + tests + clippy + fmt — same as CI
+```
+
+`nix develop` is the recommended path on NixOS and for anyone whose system
+Rust may drift from the version CI uses.
+
 ## Running the tests
 
 ```bash

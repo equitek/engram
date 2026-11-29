@@ -17,6 +17,23 @@ tests/       — integration tests (to be created)
 .github/     — CI/release workflows (to be created)
 ```
 
+## Nix build
+
+`flake.nix` provides the whole build/CI surface. `Cargo.lock` is committed
+(required for reproducible Nix builds) and the flake's `src` is `self`, so
+gitignored paths never enter the store.
+
+| Output | What it is |
+|---|---|
+| `packages.default` | release build, `result/bin/engram` |
+| `checks.{package,clippy,fmt}` | what `nix flake check` runs |
+| `devShells.default` | rustc + cargo + clippy + rustfmt + sqlite |
+| `apps.default` | `nix run .` |
+| `formatter` | `nixfmt-tree` — `nix fmt` formats `.nix` files |
+
+The nixpkgs input is pinned to `nixos-25.11` because 25.05's rustc (1.86) is
+too old for the current lockfile (`icu_*` crates need >= 1.88).
+
 ## Key implementation details
 
 - SQLite is **bundled** via `rusqlite` (features = ["bundled"]) — no system dep
