@@ -77,6 +77,10 @@ Lower distance = stronger match. Results are ranked by semantic similarity acros
 # From source (requires Rust 1.75+)
 cargo install --git https://github.com/equitek/engram
 
+# With Nix (flakes enabled) — pinned toolchain, no global Rust needed
+nix profile install github:equitek/engram
+nix run github:equitek/engram -- search "query"
+
 # Pre-built binaries
 # https://github.com/equitek/engram/releases
 ```
