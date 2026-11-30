@@ -9,16 +9,11 @@ use tempfile::TempDir;
 
 /// Return the path to the built `engram` binary.
 fn engram_bin() -> PathBuf {
-    // `cargo test` puts the binary in target/debug
-    let mut path = std::env::current_exe()
-        .expect("current_exe")
-        .parent()
-        .expect("parent of test binary")
-        .parent()
-        .expect("parent of deps dir")
-        .to_path_buf();
-    path.push("engram");
-    path
+    // Cargo sets CARGO_BIN_EXE_<name> for integration tests, pointing at the
+    // exact binary it built. Deriving the path from current_exe() instead
+    // breaks when Cargo changes its output layout (it moved to
+    // target/<profile>/build/<pkg>/<hash>/out/ in newer versions).
+    PathBuf::from(env!("CARGO_BIN_EXE_engram"))
 }
 
 /// Run engram with the given args, using a temporary DB path and mock embeddings.
